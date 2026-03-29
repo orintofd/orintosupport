@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Links</title>
+    <style>
+        /* デザイン設定 */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #ccc;
+            margin-bottom: 15px;
+        }
+        h1 { font-size: 1.2rem; margin-bottom: 5px; }
+        p { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+
+        /* 言語切替ボタン */
+        .lang-switch {
+            margin-bottom: 30px;
+        }
+        .lang-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 5px 15px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .lang-btn.active {
+            background: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* リンクボタン */
+        .link-card {
+            display: block;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+        .link-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="profile-img" style="margin: 0 auto 15px;">
+        <img src="https://via.placeholder.com/100" alt="icon" style="border-radius: 50%;">
+    </div>
+    <h1 id="name">Your Name</h1>
+    <p id="bio">ここに自己紹介が入ります</p>
+
+    <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLanguage('ja')" id="btn-ja">日本語</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">English</button>
+    </div>
+
+    <div id="links-container">
+        </div>
+</div>
+
+<script>
+    // 1. 翻訳データの定義
+    const data = {
+        ja: {
+            name: "たろう / Taro",
+            bio: "フロントエンドエンジニア。趣味は写真です。",
+            links: [
+                { title: "ポートフォリオ", url: "https://example.com" },
+                { title: "Twitter (X)", url: "https://twitter.com" },
+                { title: "GitHub", url: "https://github.com" }
+            ]
+        },
+        en: {
+            name: "Taro",
+            bio: "Front-end Engineer. I love photography.",
+            links: [
+                { title: "Portfolio", url: "https://example.com" },
+                { title: "Twitter (X)", url: "https://twitter.com" },
+                { title: "GitHub", url: "https://github.com" }
+            ]
+        }
+    };
+
+    // 2. 切り替え処理
+    function setLanguage(lang) {
+        // テキストの書き換え
+        document.getElementById('name').innerText = data[lang].name;
+        document.getElementById('bio').innerText = data[lang].bio;
+
+        // リンクの生成
+        const container = document.getElementById('links-container');
+        container.innerHTML = ''; // 一旦空にする
+        data[lang].links.forEach(link => {
+            const a = document.createElement('a');
+            a.href = link.url;
+            a.className = 'link-card';
+            a.innerText = link.title;
+            a.target = '_blank';
+            container.appendChild(a);
+        });
+
+        // ボタンの見た目変更
+        document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    // 初期表示
+    setLanguage('ja');
+</script>
+
+</body>
+</html>
